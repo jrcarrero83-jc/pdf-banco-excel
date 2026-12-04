@@ -1,13 +1,14 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MC3TRDQZ"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
-    <meta charset="UTF-8">
+    <script async src="https://googletagmanager.com"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-F036MCFER4');
+    </script>
+  <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Convertir Estado de Cuenta Bancario PDF a Excel y CSV Online</title>
     <meta name="description" content="Convierte extractos y estados de cuenta bancarios en PDF a Excel (.xlsx) o CSV en segundos. Procesamiento 100% local y privado en tu navegador.">
@@ -155,7 +156,7 @@
     // Parte 1: https://cloudflare.com
     // Parte 2: /ajax/libs/pdf.js/3.11.174/pdf.worker.min.js
     if (window.pdfjsLib) {
-        pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnj.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+        pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
     }
 
     const FREE_LIMIT = 15;
