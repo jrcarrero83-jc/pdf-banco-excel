@@ -227,52 +227,85 @@
                 const linesMap = {};
                 textContent.items.forEach(item => {
                     const y = Math.round(item.transform[5] / 4) * 4;
-<section style="max-width:880px; margin:28px auto 10px; background:#ffffff; border-radius:12px; padding:24px; box-shadow:0 4px 12px rgba(0,0,0,0.05); border-top:4px solid #0f4c81;">
-    <div style="text-align:center; margin-bottom:18px;">
-        <span style="background:#e0f2fe; color:#0f4c81; padding:4px 12px; border-radius:20px; font-size:0.8rem; font-weight:700;">🚀 SUITE DE PRODUCTIVIDAD EMPRESARIAL</span>
-        <h2 style="margin:8px 0 4px; font-size:1.35rem; color:#1e293b;">¿Necesitas automatizar más tareas de tus datos?</h2>
-        <p style="margin:0; color:#64748b; font-size:0.9rem;">Prueba nuestras otras herramientas web 100% privadas (tus archivos nunca salen de tu PC):</p>
-    </div>
+                    if (!linesMap[y]) linesMap[y] = [];
+                    linesMap[y].push({ x: item.transform[4], text: item.str.trim() });
+                });
 
-    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:14px;">
-        
-        <a href="../pdf-banco-excel/" style="text-decoration:none; color:inherit; border:1px solid #cbd5e1; border-radius:10px; padding:16px; background:#f8fafc; display:flex; flex-direction:column; justify-content:space-between;">
-            <div>
-                <div style="font-size:1.4rem; margin-bottom:6px;">🏦</div>
-                <strong style="color:#0f4c81; font-size:0.98rem; display:block; margin-bottom:4px;">PDF Bancario a Excel</strong>
-                <p style="font-size:0.82rem; color:#475569; margin:0 0 12px;">Convierte estados de cuenta y extractos bancarios en PDF a hojas de cálculo limpias.</p>
-            </div>
-            <span style="color:#0f4c81; font-weight:700; font-size:0.82rem;">Abrir herramienta →</span>
-        </a>
+                const sortedYs = Object.keys(linesMap).sort((a, b) => b - a);
+                sortedYs.forEach(y => {
+                    const rowItems = linesMap[y].sort((a, b) => a.x - b.x).map(i => i.text).filter(t => t !== '');
+                    if (rowItems.length >= 2) {
+                        extractedRows.push(rowItems);
+                    }
+                });
+            }
 
-        <a href="../limpiador-whatsapp-excel/" style="text-decoration:none; color:inherit; border:1px solid #cbd5e1; border-radius:10px; padding:16px; background:#f8fafc; display:flex; flex-direction:column; justify-content:space-between;">
-            <div>
-                <div style="font-size:1.4rem; margin-bottom:6px;">💬</div>
-                <strong style="color:#075e54; font-size:0.98rem; display:block; margin-bottom:4px;">Números para WhatsApp</strong>
-                <p style="font-size:0.82rem; color:#475569; margin:0 0 12px;">Limpia, valida, quita duplicados y agrega código de país a listas para envíos masivos.</p>
-            </div>
-            <span style="color:#075e54; font-weight:700; font-size:0.82rem;">Abrir herramienta →</span>
-        </a>
+            if (typeof gtag === 'function') { gtag('event', 'extraer_pdf_banco'); }
+            renderPreview();
+        } catch (err) {
+            alert('Error al leer el PDF. Asegúrate de que no esté protegido con contraseña ni sea una imagen escaneada.');
+            console.error(err);
+        } finally {
+            extractBtn.disabled = false;
+            extractBtn.textContent = 'Analizar PDF y Extraer Movimientos';
+        }
+    });
 
-        <a href="../comparador-excel-online/" style="text-decoration:none; color:inherit; border:1px solid #cbd5e1; border-radius:10px; padding:16px; background:#f8fafc; display:flex; flex-direction:column; justify-content:space-between;">
-            <div>
-                <div style="font-size:1.4rem; margin-bottom:6px;">🔍</div>
-                <strong style="color:#4f46e5; font-size:0.98rem; display:block; margin-bottom:4px;">Comparar 2 Excel</strong>
-                <p style="font-size:0.82rem; color:#475569; margin:0 0 12px;">Cruza dos listas o inventarios y detecta diferencias y faltantes sin fórmulas BUSCARV.</p>
-            </div>
-            <span style="color:#4f46e5; font-weight:700; font-size:0.82rem;">Abrir herramienta →</span>
-        </a>
+    function renderPreview() {
+        previewBox.style.display = 'block';
+        totalCount.textContent = extractedRows.length;
+        previewTable.innerHTML = '';
 
-        <a href="../limpiador-excel/" style="text-decoration:none; color:inherit; border:1px solid #cbd5e1; border-radius:10px; padding:16px; background:#f8fafc; display:flex; flex-direction:column; justify-content:space-between;">
-            <div>
-                <div style="font-size:1.4rem; margin-bottom:6px;">📊</div>
-                <strong style="color:#107c41; font-size:0.98rem; display:block; margin-bottom:4px;">Unir y Limpiar Excel</strong>
-                <p style="font-size:0.82rem; color:#475569; margin:0 0 12px;">Combina múltiples archivos Excel o CSV en uno solo y elimina filas vacías al instante.</p>
-            </div>
-            <span style="color:#107c41; font-weight:700; font-size:0.82rem;">Abrir herramienta →</span>
-        </a>
+        const rowsToShow = extractedRows.slice(0, 8);
+        rowsToShow.forEach((row, idx) => {
+            const tr = document.createElement('tr');
+            row.forEach(cell => {
+                const td = document.createElement(idx === 0 ? 'th' : 'td');
+                td.textContent = cell;
+                tr.appendChild(td);
+            });
+            previewTable.appendChild(tr);
+        });
 
-    </div>
-</section>
+        if (isUnlocked) {
+            downloadFreeBtn.textContent = `Descargar Excel Completo (${extractedRows.length} filas - Licencia Activa)`;
+            paywallBox.style.display = 'none';
+        } else if (extractedRows.length > FREE_LIMIT) {
+            downloadFreeBtn.textContent = `Descargar Muestra Gratuita (Primeras ${FREE_LIMIT} de ${extractedRows.length} filas)`;
+            hiddenCount.textContent = extractedRows.length - FREE_LIMIT;
+            paywallBox.style.display = 'block';
+        } else {
+            downloadFreeBtn.textContent = `Descargar Excel Completo (${extractedRows.length} filas)`;
+            paywallBox.style.display = 'none';
+        }
+    }
 
-                    
+    downloadFreeBtn.addEventListener('click', () => {
+        if (!window.XLSX) {
+            alert('Cargando motor Excel, intenta en 2 segundos.');
+            return;
+        }
+        if (typeof gtag === 'function') { gtag('event', 'descargar_excel_banco'); }
+        const dataToExport = isUnlocked ? extractedRows : extractedRows.slice(0, FREE_LIMIT);
+        const ws = XLSX.utils.aoa_to_sheet(dataToExport);
+        const wb = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(wb, ws, "Estado_Cuenta");
+        XLSX.writeFile(wb, "Estado_Cuenta_Limpio.xlsx");
+    });
+
+    unlockCodeBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const code = prompt('Ingresa tu código de licencia empresarial:');
+        if (code && code.trim().toUpperCase() === 'PRO2026') {
+            localStorage.setItem('pdf_pro_unlocked', 'true');
+            isUnlocked = true;
+            alert('¡Licencia activada con éxito! Ya puedes descargar el archivo completo sin límites.');
+            renderPreview();
+        } else if (code) {
+            alert('Código inválido. Verifica tu comprobante de compra.');
+        }
+    });
+</script>
+
+</body>
+</html>
