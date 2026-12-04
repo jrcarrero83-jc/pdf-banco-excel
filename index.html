@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Convertir Estado de Cuenta Bancario PDF a Excel y CSV Online</title>
+    <meta name="description" content="Convierte extractos y estados de cuenta bancarios en PDF a Excel (.xlsx) o CSV en segundos. Procesamiento 100% local y privado en tu navegador.">
+    
+    <!-- LIBRERIA 1 (EXCEL): Une estas 2 partes dentro de src="" sin espacios:
+         Parte 1:tt hps://cloudflare.com
+         Parte 2: /ajax/libs/xlsx/0.18.5/xlsx.full.min.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+    <!-- LIBRERIA 2 (PDF): Une estas 2 partes dentro de src="" sin espacios:
+         Parte 1: https://cloudflare.com
+         Parte 2: /ajax/libs/pdf.js/3.11.174/pdf.min.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+    <style>
+        :root {
+            --primary: #0f4c81;
+            --primary-hover: #0a355c;
+            --accent: #107c41;
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --text: #1e293b;
+            --muted: #64748b;
+            --border: #cbd5e1;
+        }
+        * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+        body { background: var(--bg); color: var(--text); margin: 0; padding: 20px; line-height: 1.5; }
+        .container { max-width: 860px; margin: 0 auto; }
+        header { text-align: center; margin-bottom: 24px; }
+        h1 { color: var(--primary); font-size: 1.85rem; margin: 10px 0 8px; }
+        .badge { display: inline-block; background: #e0f2fe; color: var(--primary); padding: 5px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; }
+        .card { background: var(--card); border-radius: 12px; padding: 26px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); margin-bottom: 20px; }
+        
+        .drop-zone {
+            border: 2px dashed var(--primary);
+            border-radius: 10px;
+            padding: 40px 20px;
+            text-align: center;
+            cursor: pointer;
+            background: #f8fafc;
+            transition: background 0.2s;
+        }
+        .drop-zone:hover, .drop-zone.dragover { background: #eff6ff; }
+        .drop-zone p { margin: 8px 0 0; color: var(--muted); font-size: 0.95rem; }
+        input[type="file"] { display: none; }
+
+        .btn {
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 15px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 16px;
+            transition: background 0.2s;
+        }
+        .btn:hover { background: var(--primary-hover); }
+        .btn:disabled { background: #94a3b8; cursor: not-allowed; }
+        .btn-green { background: var(--accent); }
+        .btn-green:hover { background: #0b5c2f; }
+
+        .preview-box { display: none; margin-top: 22px; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-top: 10px; }
+        th, td { border: 1px solid var(--border); padding: 8px; text-align: left; }
+        th { background: #f1f5f9; color: var(--primary); }
+
+        .paywall {
+            display: none;
+            background: #fffbeb;
+            border: 2px solid #f59e0b;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            text-align: center;
+        }
+        .paywall h3 { color: #b45309; margin-top: 0; }
+        .pay-btn {
+            display: inline-block;
+            background: #d97706;
+            color: white;
+            text-decoration: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 700;
+            margin-top: 10px;
+        }
+        .pay-btn:hover { background: #b45309; }
+        .seo-text { font-size: 0.92rem; color: #475569; }
+        .seo-text h2 { font-size: 1.2rem; color: var(--text); margin-top: 16px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <span class="badge">🏦 Seguridad Bancaria Local: Tus estados de cuenta nunca salen de tu PC</span>
+        <h1>Convertir Estado de Cuenta PDF a Excel y CSV</h1>
+        <p style="color: var(--muted); margin: 0;">Extrae fechas, conceptos y montos de tus extractos bancarios en PDF a una hoja de cálculo limpia.</p>
+    </header>
+
+    <div class="card">
+        <div class="drop-zone" id="dropZone">
+            <strong style="font-size: 1.15rem; color: var(--primary);">📄 Haz clic aquí o arrastra tu Estado de Cuenta en PDF</strong>
+            <p>Compatible con extractos bancarios, tarjetas de crédito y reportes financieros en texto PDF.</p>
+            <input type="file" id="fileInput" accept=".pdf">
+        </div>
+
+        <div id="fileName" style="margin-top: 12px; font-weight: 600; color: var(--primary);"></div>
+
+        <button class="btn" id="extractBtn" disabled>Analizar PDF y Extraer Movimientos</button>
+
+        <div class="preview-box" id="previewBox">
+            <h3 style="margin-bottom: 6px;">Vista previa de movimientos detectados (<span id="totalCount">0</span> filas):</h3>
+            <div style="overflow-x: auto;">
+                <table id="previewTable"></table>
+            </div>
+
+            <button class="btn btn-green" id="downloadFreeBtn">Descargar Muestra Gratuita (Primeras 15 filas en Excel)</button>
+
+            <!-- MURO DE PAGO PARA EMPRESAS CON MÁS DE 15 MOVIMIENTOS -->
+            <div class="paywall" id="paywallBox">
+                <h3>🔒 Archivo Completo Detectado (<span id="hiddenCount">0</span> movimientos adicionales)</h3>
+                <p>La versión gratuita exporta hasta <strong>15 movimientos por archivo</strong>. Para descargar el estado de cuenta completo sin límites ni marcas de agua, adquiere el acceso ilimitado por pago único:</p>
+                <!-- AQUÍ IRÁ TU ENLACE DE PAGO (PayPal, Lemon Squeezy o WhatsApp) -->
+                <a href="https://paypal.me/JuniorCarreroVasquez?locale.x=es_XC&country.x=NI" id="payLink" class="pay-btn" target="_blank">Desbloquear Archivo Completo ($9 USD - Pago Único)</a>
+                <p style="font-size: 0.8rem; color: var(--muted); margin-top: 10px;">¿Ya tienes tu código de licencia empresarial? <a href="#" id="unlockCodeBtn">Ingresar código aquí</a></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="card seo-text">
+        <h2>¿Por qué usar un convertidor de PDF bancario local para empresas?</h2>
+        <p>Subir extractos bancarios a servidores externos expone información financiera confidencial de tu empresa. Nuestra herramienta procesa el documento directamente en la memoria de tu navegador sin enviar archivos por internet.</p>
+        
+        <h2>Ideal para contadores, auditorías y conciliación bancaria</h2>
+        <p>Ahorra horas de digitación manual transformando estados de cuenta en tablas estructuradas listas para importar en Excel, Contpaq, Siigo, QuickBooks o SAP.</p>
+    </div>
+</div>
+
+<script>
+    // Configurar Worker de PDF.js (Une estas 2 partes dentro de workerSrc = "" sin espacios):
+    // Parte 1: https://cloudflare.com
+    // Parte 2: /ajax/libs/pdf.js/3.11.174/pdf.worker.min.js
+    if (window.pdfjsLib) {
+        pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnj.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    }
+
+    const FREE_LIMIT = 15;
+    let extractedRows = [];
+    let isUnlocked = localStorage.getItem('pdf_pro_unlocked') === 'true';
+
+    const dropZone = document.getElementById('dropZone');
+    const fileInput = document.getElementById('fileInput');
+    const fileName = document.getElementById('fileName');
+    const extractBtn = document.getElementById('extractBtn');
+    const previewBox = document.getElementById('previewBox');
+    const previewTable = document.getElementById('previewTable');
+    const totalCount = document.getElementById('totalCount');
+    const hiddenCount = document.getElementById('hiddenCount');
+    const paywallBox = document.getElementById('paywallBox');
+    const downloadFreeBtn = document.getElementById('downloadFreeBtn');
+    const unlockCodeBtn = document.getElementById('unlockCodeBtn');
+
+    let selectedFile = null;
+
+    dropZone.addEventListener('click', () => fileInput.click());
+    dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('dragover'); });
+    dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+    dropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('dragover');
+        if (e.dataTransfer.files.length) handleFile(e.dataTransfer.files[0]);
+    });
+    fileInput.addEventListener('change', (e) => {
+        if (e.target.files.length) handleFile(e.target.files[0]);
+    });
+
+    function handleFile(file) {
+        if (file.type !== 'application/pdf') {
+            alert('Por favor selecciona un archivo PDF válido.');
+            return;
+        }
+        selectedFile = file;
+        fileName.textContent = `📎 Archivo seleccionado: ${file.name}`;
+        extractBtn.disabled = false;
+        previewBox.style.display = 'none';
+    }
+
+    extractBtn.addEventListener('click', async () => {
+        if (!selectedFile) return;
+        extractBtn.disabled = true;
+        extractBtn.textContent = 'Extrayendo movimientos bancarios...';
+
+        try {
+            const arrayBuffer = await selectedFile.arrayBuffer();
+            const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+            extractedRows = [];
+
+            for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+                const page = await pdf.getPage(pageNum);
+                const textContent = await page.getTextContent();
+                
+                // Agrupar elementos por coordenada Y (filas visuales del PDF)
+                const linesMap = {};
+                textContent.items.forEach(item => {
+                    const y = Math.round(item.transform[5] / 4) * 4;
