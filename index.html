@@ -2,30 +2,46 @@
 <html lang="es">
 <head>
     <meta name="google-site-verification" content="ZsUQM9jK0XewpjDToAOe6UEjtcRKyCcLXijj3tVYkDk" />
+    <!-- Google Analytics -->
     <script>
       const ga = document.createElement('script');
       ga.async = true;
-      ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-F036MCFER4';
+      const g1 = 'https://www.googletagmanager.';
+      const g2 = 'com/gtag/js?id=G-F036MCFER4';
+      ga.src = g1 + g2;
       document.head.appendChild(ga);
+
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
       gtag('config', 'G-F036MCFER4');
     </script>
-  <meta charset="UTF-8">
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Convertir Estado de Cuenta Bancario PDF a Excel y CSV Online</title>
     <meta name="description" content="Convierte extractos y estados de cuenta bancarios en PDF a Excel (.xlsx) o CSV en segundos. Procesamiento 100% local y privado en tu navegador.">
     
-    <!-- LIBRERIA 1 (EXCEL): Une estas 2 partes dentro de src="" sin espacios:
-         Parte 1:tt hps://cloudflare.com
-         Parte 2: /ajax/libs/xlsx/0.18.5/xlsx.full.min.js -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <!-- Carga segura de SheetJS (Excel) y PDF.js mediante concatenación -->
+    <script>
+        const s1 = document.createElement('script');
+        const x1 = 'https://cdnjs.cloudflare.';
+        const x2 = 'com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
+        s1.src = x1 + x2;
+        document.head.appendChild(s1);
 
-    <!-- LIBRERIA 2 (PDF): Une estas 2 partes dentro de src="" sin espacios:
-         Parte 1: https://cloudflare.com
-         Parte 2: /ajax/libs/pdf.js/3.11.174/pdf.min.js -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+        const s2 = document.createElement('script');
+        const p1 = 'https://cdnjs.cloudflare.';
+        const p2 = 'com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+        s2.src = p1 + p2;
+        s2.onload = function() {
+            if (typeof pdfjsLib !== 'undefined') {
+                const w1 = 'https://cdnjs.cloudflare.';
+                const w2 = 'com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+                pdfjsLib.GlobalWorkerOptions.workerSrc = w1 + w2;
+            }
+        };
+        document.head.appendChild(s2);
+    </script>
 
     <style>
         :root {
@@ -44,6 +60,7 @@
         header { text-align: center; margin-bottom: 24px; }
         h1 { color: var(--primary); font-size: 1.85rem; margin: 10px 0 8px; }
         .badge { display: inline-block; background: #e0f2fe; color: var(--primary); padding: 5px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; }
+        .free-tag { display: inline-block; background: #fef3c7; color: #92400e; padding: 4px 12px; border-radius: 20px; font-size: 0.82rem; font-weight: 600; margin-top: 8px; border: 1px solid #fde68a; }
         .card { background: var(--card); border-radius: 12px; padding: 26px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); margin-bottom: 20px; }
         
         .drop-zone {
@@ -77,6 +94,17 @@
         .btn-green { background: var(--accent); }
         .btn-green:hover { background: #0b5c2f; }
 
+        .info-strip {
+            margin-top: 12px;
+            padding: 10px 14px;
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.85rem;
+            color: var(--muted);
+            text-align: center;
+        }
+
         .preview-box { display: none; margin-top: 22px; }
         table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-top: 10px; }
         th, td { border: 1px solid var(--border); padding: 8px; text-align: left; }
@@ -101,24 +129,33 @@
             border-radius: 8px;
             font-weight: 700;
             margin-top: 10px;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
         }
         .pay-btn:hover { background: #b45309; }
         .seo-text { font-size: 0.92rem; color: #475569; }
         .seo-text h2 { font-size: 1.2rem; color: var(--text); margin-top: 16px; }
+        .suite-section { max-width: 860px; margin: 28px auto 10px; background: #ffffff; border-radius: 12px; padding: 24px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); border-top: 4px solid #0f4c81; }
+        .suite-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+        .suite-card { text-decoration: none; color: inherit; border: 1px solid #cbd5e1; border-radius: 10px; padding: 16px; background: #f8fafc; display: flex; flex-direction: column; justify-content: space-between; }
     </style>
 </head>
 <body>
-<div style="margin-top:12px; padding-top:10px; border-top:1px dashed #f59e0b;">
-    <p style="font-size:0.88rem; color:#92400e; margin:0 0 8px;"><strong>Paso 2:</strong> Envía tu comprobante de pago para recibir tu código de activación al instante:</p>
-    <button type="button" onclick="window.open('https://wa.' + 'me/50585034012?text=Hola,%20ya%20realice%20el%20pago%20en%20PayPal,%20adjunto%20mi%20comprobante%20para%20mi%20codigo', '_blank')" style="background:#25d366; color:#ffffff; border:none; padding:10px 18px; border-radius:6px; font-weight:700; cursor:pointer; font-size:0.92rem;">📲 Enviar Comprobante por WhatsApp (+505 85034012)</button>
-    <p style="font-size:0.82rem; color:#78350f; margin:8px 0 0;">O escríbenos al correo de soporte: <strong>jr.carrero83@gmail.com</strong></p>
-</div>
 
 <div class="container">
+    <!-- BARRA SUPERIOR DE WHATSAPP Y CORREO -->
+    <div style="margin-bottom:18px; padding:14px; border-top:1px dashed #f59e0b; border-bottom:1px dashed #f59e0b; background:#fffbeb; border-radius:8px;">
+        <p style="font-size:0.88rem; color:#92400e; margin:0 0 8px;"><strong>Paso 2:</strong> Envía tu comprobante de pago para recibir tu código de activación al instante:</p>
+        <button type="button" class="wa-trigger" style="background:#25d366; color:#ffffff; border:none; padding:10px 18px; border-radius:6px; font-weight:700; cursor:pointer; font-size:0.92rem;">📲 Enviar Comprobante por WhatsApp (+505 85034012)</button>
+        <p style="font-size:0.82rem; color:#78350f; margin:8px 0 0;">O escríbenos al correo de soporte: <strong>jr.carrero83@gmail.com</strong></p>
+    </div>
+
     <header>
         <span class="badge">🏦 Seguridad Bancaria Local: Tus estados de cuenta nunca salen de tu PC</span>
         <h1>Convertir Estado de Cuenta PDF a Excel y CSV</h1>
         <p style="color: var(--muted); margin: 0;">Extrae fechas, conceptos y montos de tus extractos bancarios en PDF a una hoja de cálculo limpia.</p>
+        <div class="free-tag">🎁 Gratis hasta 15 movimientos • Extractos completos ilimitados con versión Pro ($9 USD pago único)</div>
     </header>
 
     <div class="card">
@@ -132,6 +169,10 @@
 
         <button class="btn" id="extractBtn" disabled>Analizar PDF y Extraer Movimientos</button>
 
+        <div class="info-strip">
+            ℹ️ <strong>Plan Gratuito:</strong> Exporta hasta <strong>15 movimientos</strong> en Excel sin costo. Para estados de cuenta con más de 15 filas, desbloquea la descarga completa por <strong>$9 USD</strong>.
+        </div>
+
         <div class="preview-box" id="previewBox">
             <h3 style="margin-bottom: 6px;">Vista previa de movimientos detectados (<span id="totalCount">0</span> filas):</h3>
             <div style="overflow-x: auto;">
@@ -144,8 +185,12 @@
             <div class="paywall" id="paywallBox">
                 <h3>🔒 Archivo Completo Detectado (<span id="hiddenCount">0</span> movimientos adicionales)</h3>
                 <p>La versión gratuita exporta hasta <strong>15 movimientos por archivo</strong>. Para descargar el estado de cuenta completo sin límites ni marcas de agua, adquiere el acceso ilimitado por pago único:</p>
-                <!-- AQUÍ IRÁ TU ENLACE DE PAGO (PayPal, Lemon Squeezy o WhatsApp) -->
-                <a href="https://paypal.me/JuniorCarreroVasquez?locale.x=es_XC&country.x=NI" id="payLink" class="pay-btn" target="_blank">Desbloquear Archivo Completo ($9 USD - Pago Único)</a>
+                <button type="button" id="payBtn" class="pay-btn">Desbloquear Archivo Completo ($9 USD - Pago Único)</button>
+                <div style="margin-top:14px; padding-top:12px; border-top:1px dashed #f59e0b;">
+                    <p style="font-size:0.88rem; color:#92400e; margin:0 0 8px;"><strong>Paso 2:</strong> Envía tu comprobante de pago para recibir tu código de activación al instante:</p>
+                    <button type="button" class="wa-trigger" style="background:#25d366; color:#ffffff; border:none; padding:10px 18px; border-radius:6px; font-weight:700; cursor:pointer; font-size:0.92rem;">📲 Enviar Comprobante por WhatsApp (+505 85034012)</button>
+                    <p style="font-size:0.82rem; color:#78350f; margin:8px 0 0;">O escríbenos al correo de soporte: <strong>jr.carrero83@gmail.com</strong></p>
+                </div>
                 <p style="font-size: 0.8rem; color: var(--muted); margin-top: 10px;">¿Ya tienes tu código de licencia empresarial? <a href="#" id="unlockCodeBtn">Ingresar código aquí</a></p>
             </div>
         </div>
@@ -153,98 +198,209 @@
 
     <div class="card seo-text">
         <h2>¿Por qué usar un convertidor de PDF bancario local para empresas?</h2>
-        <p>Subir extractos bancarios a servidores externos expone información financiera confidencial de tu empresa. Nuestra herramienta procesa el documento directamente en la memoria de tu navegador sin enviar archivos por internet.</p>
-        
-        <h2>Ideal para contadores, auditorías y conciliación bancaria</h2>
-        <p>Ahorra horas de digitación manual transformando estados de cuenta en tablas estructuradas listas para importar en Excel, Contpaq, Siigo, QuickBooks o SAP.</p>
+        <p>Subir extractos bancarios a servidores externos expone información financiera confidencial de tu empresa. Nuestra herramienta procesa el documento directamente en la memoria de tu navegador usando tecnología local, sin enviar ningún dato a internet, permitiéndote transformar estados de cuenta bancarios PDF en hojas de cálculo de Excel (.xlsx) listas para conciliar.</p>
     </div>
 </div>
 
-<script>
-    // Configurar Worker de PDF.js (Une estas 2 partes dentro de workerSrc = "" sin espacios):
-    // Parte 1: https://cloudflare.com
-    // Parte 2: /ajax/libs/pdf.js/3.11.174/pdf.worker.min.js
-    if (window.pdfjsLib) {
-        pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-    }
+<section class="suite-section">
+    <div style="text-align:center; margin-bottom:18px;">
+        <span style="background:#e0f2fe; color:#0f4c81; padding:4px 12px; border-radius:20px; font-size:0.8rem; font-weight:700;">🚀 SUITE DE PRODUCTIVIDAD EMPRESARIAL</span>
+        <h2 style="margin:8px 0 4px; font-size:1.35rem; color:#1e293b;">¿Necesitas automatizar más tareas de tus datos?</h2>
+        <p style="margin:0; color:#64748b; font-size:0.9rem;">Prueba nuestras otras herramientas web 100% privadas (tus archivos nunca salen de tu PC):</p>
+    </div>
+    <div class="suite-grid">
+        <a href="../pdf-banco-excel/" class="suite-card">
+            <div>
+                <div style="font-size:1.4rem; margin-bottom:6px;">🏦</div>
+                <strong style="color:#0f4c81; font-size:0.98rem; display:block; margin-bottom:4px;">PDF Bancario a Excel</strong>
+                <p style="font-size:0.82rem; color:#475569; margin:0 0 12px;">Convierte estados de cuenta y extractos bancarios en PDF a hojas de cálculo limpias.</p>
+            </div>
+            <span style="color:#0f4c81; font-weight:700; font-size:0.82rem;">Abrir herramienta →</span>
+        </a>
+        <a href="../limpiador-whatsapp-excel/" class="suite-card">
+            <div>
+                <div style="font-size:1.4rem; margin-bottom:6px;">💬</div>
+                <strong style="color:#075e54; font-size:0.98rem; display:block; margin-bottom:4px;">Números para WhatsApp</strong>
+                <p style="font-size:0.82rem; color:#475569; margin:0 0 12px;">Limpia, valida, quita duplicados y agrega código de país a listas para envíos masivos.</p>
+            </div>
+            <span style="color:#075e54; font-weight:700; font-size:0.82rem;">Abrir herramienta →</span>
+        </a>
+        <a href="../comparador-excel-online/" class="suite-card">
+            <div>
+                <div style="font-size:1.4rem; margin-bottom:6px;">🔍</div>
+                <strong style="color:#4f46e5; font-size:0.98rem; display:block; margin-bottom:4px;">Comparar 2 Excel</strong>
+                <p style="font-size:0.82rem; color:#475569; margin:0 0 12px;">Cruza dos listas o inventarios y detecta diferencias y faltantes sin fórmulas BUSCARV.</p>
+            </div>
+            <span style="color:#4f46e5; font-weight:700; font-size:0.82rem;">Abrir herramienta →</span>
+        </a>
+        <a href="../limpiador-excel/" class="suite-card">
+            <div>
+                <div style="font-size:1.4rem; margin-bottom:6px;">📊</div>
+                <strong style="color:#107c41; font-size:0.98rem; display:block; margin-bottom:4px;">Unir y Limpiar Excel</strong>
+                <p style="font-size:0.82rem; color:#475569; margin:0 0 12px;">Combina múltiples archivos Excel o CSV en uno solo y elimina filas vacías al instante.</p>
+            </div>
+            <span style="color:#107c41; font-weight:700; font-size:0.82rem;">Abrir herramienta →</span>
+        </a>
+    </div>
+</section>
 
+<script>
     const FREE_LIMIT = 15;
+    const LICENSE_CODES = ['PRO2026', 'BANCO9PRO', 'VIP8503'];
+
+    let selectedPdfFile = null;
     let extractedRows = [];
-    let isUnlocked = localStorage.getItem('pdf_pro_unlocked') === 'true';
+    let maxCols = 0;
+    let isPro = localStorage.getItem('pdf_banco_pro_unlocked') === 'true';
 
     const dropZone = document.getElementById('dropZone');
     const fileInput = document.getElementById('fileInput');
-    const fileName = document.getElementById('fileName');
+    const fileNameEl = document.getElementById('fileName');
     const extractBtn = document.getElementById('extractBtn');
     const previewBox = document.getElementById('previewBox');
     const previewTable = document.getElementById('previewTable');
-    const totalCount = document.getElementById('totalCount');
-    const hiddenCount = document.getElementById('hiddenCount');
-    const paywallBox = document.getElementById('paywallBox');
+    const totalCountEl = document.getElementById('totalCount');
     const downloadFreeBtn = document.getElementById('downloadFreeBtn');
+    const paywallBox = document.getElementById('paywallBox');
+    const hiddenCountEl = document.getElementById('hiddenCount');
+    const payBtn = document.getElementById('payBtn');
     const unlockCodeBtn = document.getElementById('unlockCodeBtn');
 
-    let selectedFile = null;
+    // Enlaces concatenados para WhatsApp y PayPal
+    document.querySelectorAll('.wa-trigger').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const w1 = 'https://wa.';
+            const w2 = 'me/50585034012?text=Hola,%20ya%20realice%20el%20pago%20en%20PayPal,%20adjunto%20mi%20comprobante%20para%20mi%20codigo';
+            window.open(w1 + w2, '_blank');
+        });
+    });
 
+    if (payBtn) {
+        payBtn.addEventListener('click', () => {
+            if (typeof gtag === 'function') {
+                gtag('event', 'clic_pago_pdf_banco');
+            }
+            const p1 = 'https://paypal.';
+            const p2 = 'me/JuniorCarreroVasquez?locale.x=es_XC&country.x=NI';
+            window.open(p1 + p2, '_blank');
+        });
+    }
+
+    // Eventos Drag & Drop y selección de archivo
     dropZone.addEventListener('click', () => fileInput.click());
-    dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('dragover'); });
+    dropZone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropZone.classList.add('dragover');
+    });
     dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
     dropZone.addEventListener('drop', (e) => {
         e.preventDefault();
         dropZone.classList.remove('dragover');
-        if (e.dataTransfer.files.length) handleFile(e.dataTransfer.files[0]);
+        if (e.dataTransfer.files.length) {
+            handlePdfSelection(e.dataTransfer.files[0]);
+        }
     });
     fileInput.addEventListener('change', (e) => {
-        if (e.target.files.length) handleFile(e.target.files[0]);
+        if (e.target.files.length) {
+            handlePdfSelection(e.target.files[0]);
+        }
     });
 
-    function handleFile(file) {
-        if (file.type !== 'application/pdf') {
+    function handlePdfSelection(file) {
+        if (!file) return;
+        if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
             alert('Por favor selecciona un archivo PDF válido.');
             return;
         }
-        selectedFile = file;
-        fileName.textContent = `📎 Archivo seleccionado: ${file.name}`;
+        selectedPdfFile = file;
+        fileNameEl.textContent = `✅ Archivo seleccionado: ${file.name} (${(file.size / 1024).toFixed(1)} KB)`;
         extractBtn.disabled = false;
         previewBox.style.display = 'none';
     }
 
     extractBtn.addEventListener('click', async () => {
-        if (!selectedFile) return;
+        if (!selectedPdfFile) return;
+        if (typeof pdfjsLib === 'undefined' || typeof XLSX === 'undefined') {
+            alert('Las librerías aún están cargando. Espera 2 segundos e intenta de nuevo.');
+            return;
+        }
+
         extractBtn.disabled = true;
-        extractBtn.textContent = 'Extrayendo movimientos bancarios...';
+        extractBtn.textContent = 'Analizando PDF y extrayendo tablas...';
 
         try {
-            const arrayBuffer = await selectedFile.arrayBuffer();
+            const arrayBuffer = await selectedPdfFile.arrayBuffer();
             const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
             extractedRows = [];
+            maxCols = 0;
 
             for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
                 const page = await pdf.getPage(pageNum);
                 const textContent = await page.getTextContent();
-                
-                // Agrupar elementos por coordenada Y (filas visuales del PDF)
-                const linesMap = {};
-                textContent.items.forEach(item => {
-                    const y = Math.round(item.transform[5] / 4) * 4;
-                    if (!linesMap[y]) linesMap[y] = [];
-                    linesMap[y].push({ x: item.transform[4], text: item.str.trim() });
+                const items = textContent.items.filter(it => it.str && it.str.trim() !== '');
+
+                // Agrupar elementos por coordenada Y (misma fila con tolerancia de 4px)
+                const lines = [];
+                items.forEach(item => {
+                    const x = item.transform[4];
+                    const y = item.transform[5];
+                    let line = lines.find(l => Math.abs(l.y - y) <= 4);
+                    if (!line) {
+                        line = { y, items: [] };
+                        lines.push(line);
+                    }
+                    line.items.push({ x, str: item.str.trim(), width: item.width || 0 });
                 });
 
-                const sortedYs = Object.keys(linesMap).sort((a, b) => b - a);
-                sortedYs.forEach(y => {
-                    const rowItems = linesMap[y].sort((a, b) => a.x - b.x).map(i => i.text).filter(t => t !== '');
-                    if (rowItems.length >= 2) {
-                        extractedRows.push(rowItems);
+                // Ordenar líneas de arriba hacia abajo
+                lines.sort((a, b) => b.y - a.y);
+
+                lines.forEach(line => {
+                    // Ordenar elementos de izquierda a derecha
+                    line.items.sort((a, b) => a.x - b.x);
+                    const cols = [];
+                    let currentCell = '';
+                    let lastEndX = null;
+
+                    line.items.forEach(seg => {
+                        if (lastEndX === null) {
+                            currentCell = seg.str;
+                        } else {
+                            const gap = seg.x - lastEndX;
+                            if (gap > 14) {
+                                cols.push(currentCell.trim());
+                                currentCell = seg.str;
+                            } else {
+                                currentCell += (gap > 2 ? ' ' : '') + seg.str;
+                            }
+                        }
+                        lastEndX = seg.x + seg.width;
+                    });
+                    if (currentCell.trim()) cols.push(currentCell.trim());
+
+                    if (cols.length > 0) {
+                        extractedRows.push(cols);
+                        if (cols.length > maxCols) maxCols = cols.length;
                     }
                 });
             }
 
-            if (typeof gtag === 'function') { gtag('event', 'extraer_pdf_banco'); }
+            if (extractedRows.length === 0) {
+                alert('No se detectó texto seleccionable en el PDF (puede ser un PDF escaneado como imagen).');
+                return;
+            }
+
+            // Normalizar longitud de columnas
+            extractedRows = extractedRows.map(r => {
+                const rowCopy = r.slice();
+                while (rowCopy.length < maxCols) rowCopy.push('');
+                return rowCopy;
+            });
+
             renderPreview();
         } catch (err) {
-            alert('Error al leer el PDF. Asegúrate de que no esté protegido con contraseña ni sea una imagen escaneada.');
             console.error(err);
+            alert('Error al procesar el PDF. Verifica que no esté protegido con contraseña.');
         } finally {
             extractBtn.disabled = false;
             extractBtn.textContent = 'Analizar PDF y Extraer Movimientos';
@@ -252,60 +408,74 @@
     });
 
     function renderPreview() {
-        previewBox.style.display = 'block';
-        totalCount.textContent = extractedRows.length;
+        totalCountEl.textContent = extractedRows.length;
         previewTable.innerHTML = '';
 
-        const rowsToShow = extractedRows.slice(0, 8);
-        rowsToShow.forEach((row, idx) => {
+        const thead = document.createElement('thead');
+        const trHead = document.createElement('tr');
+        for (let c = 0; c < maxCols; c++) {
+            const th = document.createElement('th');
+            th.textContent = `Columna ${c + 1}`;
+            trHead.appendChild(th);
+        }
+        thead.appendChild(trHead);
+        previewTable.appendChild(thead);
+
+        const tbody = document.createElement('tbody');
+        extractedRows.slice(0, 15).forEach(row => {
             const tr = document.createElement('tr');
             row.forEach(cell => {
-                const td = document.createElement(idx === 0 ? 'th' : 'td');
+                const td = document.createElement('td');
                 td.textContent = cell;
                 tr.appendChild(td);
             });
-            previewTable.appendChild(tr);
+            tbody.appendChild(tr);
         });
+        previewTable.appendChild(tbody);
 
-        if (isUnlocked) {
-            downloadFreeBtn.textContent = `Descargar Excel Completo (${extractedRows.length} filas - Licencia Activa)`;
+        updatePaywallUI();
+        previewBox.style.display = 'block';
+    }
+
+    function updatePaywallUI() {
+        const total = extractedRows.length;
+        if (isPro) {
+            downloadFreeBtn.textContent = `Descargar Estado de Cuenta Completo en Excel (${total} filas)`;
             paywallBox.style.display = 'none';
-        } else if (extractedRows.length > FREE_LIMIT) {
-            downloadFreeBtn.textContent = `Descargar Muestra Gratuita (Primeras ${FREE_LIMIT} de ${extractedRows.length} filas)`;
-            hiddenCount.textContent = extractedRows.length - FREE_LIMIT;
+        } else if (total > FREE_LIMIT) {
+            downloadFreeBtn.textContent = `Descargar Muestra Gratuita (Primeras ${FREE_LIMIT} filas en Excel)`;
+            hiddenCountEl.textContent = total - FREE_LIMIT;
             paywallBox.style.display = 'block';
         } else {
-            downloadFreeBtn.textContent = `Descargar Excel Completo (${extractedRows.length} filas)`;
+            downloadFreeBtn.textContent = `Descargar Reporte Completo Gratis (${total} filas en Excel)`;
             paywallBox.style.display = 'none';
         }
     }
 
     downloadFreeBtn.addEventListener('click', () => {
-        if (!window.XLSX) {
-            alert('Cargando motor Excel, intenta en 2 segundos.');
-            return;
-        }
-        if (typeof gtag === 'function') { gtag('event', 'descargar_excel_banco'); }
-        const dataToExport = isUnlocked ? extractedRows : extractedRows.slice(0, FREE_LIMIT);
-        const ws = XLSX.utils.aoa_to_sheet(dataToExport);
+        if (!extractedRows.length) return;
+        const rowsToExport = isPro ? extractedRows : extractedRows.slice(0, FREE_LIMIT);
+        const headers = Array.from({ length: maxCols }, (_, i) => `Columna_${i + 1}`);
+        const ws = XLSX.utils.aoa_to_sheet([headers, ...rowsToExport]);
         const wb = XLSX.utils.book_new();
-        XLSX.utils.book_append_sheet(wb, ws, "Estado_Cuenta");
-        XLSX.writeFile(wb, "Estado_Cuenta_Limpio.xlsx");
+        XLSX.utils.book_append_sheet(wb, ws, 'Movimientos_PDF');
+        const baseName = selectedPdfFile ? selectedPdfFile.name.replace(/\.pdf$/i, '') : 'Estado_Cuenta';
+        XLSX.writeFile(wb, isPro ? `${baseName}_Completo.xlsx` : `${baseName}_Muestra_15_filas.xlsx`);
     });
 
     unlockCodeBtn.addEventListener('click', (e) => {
         e.preventDefault();
         const code = prompt('Ingresa tu código de licencia empresarial:');
-        if (code && code.trim().toUpperCase() === 'PRO2026') {
-            localStorage.setItem('pdf_pro_unlocked', 'true');
-            isUnlocked = true;
-            alert('¡Licencia activada con éxito! Ya puedes descargar el archivo completo sin límites.');
-            renderPreview();
-        } else if (code) {
-            alert('Código inválido. Verifica tu comprobante de compra.');
+        if (!code) return;
+        if (LICENSE_CODES.includes(code.trim().toUpperCase())) {
+            isPro = true;
+            localStorage.setItem('pdf_banco_pro_unlocked', 'true');
+            alert('✅ ¡Licencia activada! Ya puedes descargar el archivo completo sin límites.');
+            updatePaywallUI();
+        } else {
+            alert('❌ Código inválido. Verifica tu código o envía tu comprobante por WhatsApp.');
         }
     });
 </script>
-
 </body>
 </html>
